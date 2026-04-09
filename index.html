@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academia Uzume ✨</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ════════════════ TITLE SCREEN ════════════════ -->
+<div id="screen-title" class="screen active">
+  <div class="bg bg-title"></div>
+  <div class="particles" id="title-particles"></div>
+
+  <img class="title-char" src="uzume.png" alt="Uzume"/>
+
+  <div class="title-logo" style="z-index:3">
+    <div class="title-academy">✦ Academia de Magia ✦</div>
+    <div class="title-main">Uzume</div>
+    <div class="title-sub">Um Conto de Feitiços e Encontros</div>
+  </div>
+
+  <div class="title-btn">
+    <button class="btn-magic" onclick="startGame()">✨ Nova História</button>
+    <button class="btn-magic secondary" onclick="loadGame()">◈ Continuar</button>
+  </div>
+</div>
+
+<!-- ════════════════ VN SCREEN ════════════════ -->
+<div id="screen-vn" class="screen">
+  <div class="bg" id="vn-bg"></div>
+  <div class="particles" id="vn-particles"></div>
+  <div class="vn-overlay" id="vn-overlay"></div>
+
+  <div class="stars-bar">⭐ <span id="stars-count">0</span> <span style="color:#9b89b8;font-size:10px;font-family:var(--font-ui)">ESTRELAS</span></div>
+
+  <div class="affection-bar">
+    <span class="affection-label">Afinidade</span>
+    <div class="affection-hearts" id="hearts-wrap">
+      <span class="heart" data-i="1">♥</span>
+      <span class="heart" data-i="2">♥</span>
+      <span class="heart" data-i="3">♥</span>
+      <span class="heart" data-i="4">♥</span>
+      <span class="heart" data-i="5">♥</span>
+    </div>
+  </div>
+
+  <!-- Character sprite -->
+  <div class="char-sprite-wrap hidden" id="char-wrap">
+    <img class="char-sprite" src="uzume.png" alt="Uzume" id="char-sprite"/>
+  </div>
+
+  <!-- Dialogue -->
+  <div class="dialogue-box" id="dlg-box">
+    <div class="dlg-inner" id="dlg-inner" onclick="advanceVN()">
+      <div class="dlg-name" id="dlg-name"></div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <span class="dlg-advance" id="dlg-advance">▼</span>
+      <span class="dlg-skip" onclick="skipTypewriter(event)">PULAR ▶</span>
+    </div>
+  </div>
+
+  <!-- Choices -->
+  <div class="choices-wrap" id="choices-wrap" style="display:none"></div>
+</div>
+
+<!-- ════════════════ MINI-GAME SCREEN ════════════════ -->
+<div id="screen-minigame" class="screen">
+  <div class="bg bg-library" id="mg-bg"></div>
+  <div class="mg-header">
+    <div class="mg-title" id="mg-title">Círculo Mágico</div>
+    <div class="mg-timer" id="mg-timer">20</div>
+  </div>
+  <div class="mg-canvas-wrap" id="mg-canvas-wrap">
+    <canvas id="mg-canvas"></canvas>
+    <div id="potion-ui" style="display:none;flex-direction:column;align-items:center;gap:16px;width:100%;max-width:600px">
+      <div style="font-size:13px;font-family:var(--font-ui);color:var(--c-muted);letter-spacing:0.05em">SEQUÊNCIA ATUAL</div>
+      <div class="sequence-display" id="seq-display"></div>
+      <div class="potion-ingredients" id="ingredient-btns"></div>
+      <div style="font-size:14px;font-family:var(--font-ui);color:var(--c-muted)" id="potion-status">Observe a sequência...</div>
+    </div>
+  </div>
+  <div class="mg-instruction" id="mg-instruction"></div>
+</div>
+
+<!-- ════════════════ RESULT SCREEN ════════════════ -->
+<div id="screen-result" class="screen">
+  <div class="bg bg-title"></div>
+  <div class="result-stars" id="result-stars">
+    <span class="result-star">⭐</span>
+    <span class="result-star">⭐</span>
+    <span class="result-star">⭐</span>
+  </div>
+  <div class="result-title" id="result-title">Círculo Completo!</div>
+  <div class="result-msg" id="result-msg">Você conseguiu traçar o círculo a tempo.</div>
+  <button class="btn-magic" id="result-btn" onclick="continueAfterMinigame()">Continuar ›</button>
+</div>
+
+<!-- ════════════════ ENDING SCREEN ════════════════ -->
+<div id="screen-ending" class="screen">
+  <div class="bg bg-rooftop"></div>
+  <div class="particles" id="ending-particles"></div>
+  <div class="ending-badge" id="ending-badge">✨</div>
+  <div class="ending-type" id="ending-type">FIM — CAPÍTULO 1</div>
+  <div class="ending-title" id="ending-title">Um Encontro Inesquecível</div>
+  <div class="ending-text" id="ending-text"></div>
+  <div class="ending-stats">
+    <div class="ending-stat"><div class="ending-stat-val" id="end-hearts">0</div><div class="ending-stat-lbl">Afinidade</div></div>
+    <div class="ending-stat"><div class="ending-stat-val" id="end-stars">0</div><div class="ending-stat-lbl">Estrelas</div></div>
+  </div>
+  <button class="btn-magic" onclick="goToTitle()">← Voltar ao Início</button>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
