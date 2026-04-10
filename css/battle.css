@@ -1,0 +1,689 @@
+/* ═══════════════════════════════════════════════════════
+   BATTLE — Layout Final Fantasy / Pokémon
+   ═══════════════════════════════════════════════════════ */
+
+/* ────────── SELEÇÃO DE PARCEIRO ────────── */
+#screen-partner-select {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(220,38,38,0.25) 0%, transparent 50%),
+    linear-gradient(180deg, #150505 0%, #0a000a 100%);
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 16px;
+  overflow-y: auto;
+  justify-content: center;
+}
+
+.partner-select-title {
+  font-family: var(--font-ui);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--c-accent);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.partner-select-sub {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--c-muted);
+  text-align: center;
+  margin-top: -12px;
+}
+
+.partner-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  width: 100%;
+}
+
+.partner-card {
+  background: var(--c-surface);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s, background 0.2s;
+  text-align: center;
+}
+.partner-card:hover {
+  border-color: var(--c-accent);
+  background: rgba(192,132,252,0.1);
+  transform: translateY(-4px);
+}
+.pc-icon { font-size: 38px; }
+.pc-name  { font-family: var(--font-ui); font-size: 16px; font-weight: 700; color: var(--c-text); }
+.pc-desc  { font-family: var(--font-body); font-size: 12px; color: var(--c-muted); line-height: 1.5; }
+.pc-stats { display: flex; gap: 10px; font-family: var(--font-ui); font-size: 12px; color: var(--c-accent2); margin-top: 4px; }
+
+/* ────────── TELA DE BATALHA ────────── */
+#screen-battle {
+  --battle-field-height: 58%;
+  --battle-command-height: 42%;
+  --battle-enemy-size: clamp(220px, 26vw, 340px);
+  --battle-enemy-hp-width: clamp(200px, 22vw, 260px);
+  --battle-party-side-width: clamp(280px, 34vw, 430px);
+  --battle-party-hud-width: min(100%, clamp(240px, 22vw, 300px));
+  --battle-party-sprite-scale: 300%;
+  --battle-party-sprite-focus-x: 72%;
+  --battle-party-hud-bottom: clamp(10px, 2.5vh, 24px);
+  --battle-log-width: clamp(180px, 22vw, 240px);
+  flex-direction: column;
+  align-items: stretch;
+  background: #08020f;
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+
+/* ── Campo de batalha (top ~58%) ── */
+.battle-field {
+  position: relative;
+  flex: 0 0 var(--battle-field-height);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(220,38,38,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 20%, rgba(168,85,247,0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #0d0118 0%, #160420 50%, #1a0610 100%);
+}
+
+/* Grade de perspectiva no chão (efeito FF) */
+.battle-field-grid {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 50%;
+  background-image:
+    linear-gradient(rgba(192,132,252,0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(192,132,252,0.08) 1px, transparent 1px);
+  background-size: 44px 28px;
+  transform: perspective(180px) rotateX(48deg);
+  transform-origin: bottom center;
+  pointer-events: none;
+}
+
+/* ── LADO ESQUERDO: Inimigo ── */
+.battle-enemy-side {
+  position: absolute;
+  left: 3%;
+  top: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 2;
+}
+
+/* Caixa de HP do inimigo — acima do sprite */
+.battle-enemy-hpbox {
+  background: rgba(5, 2, 18, 0.82);
+  border: 1px solid rgba(220,38,38,0.35);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  width: var(--battle-enemy-hp-width);
+  max-width: 100%;
+  margin-bottom: 12px;
+}
+
+.battle-enemy-name {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fca5a5;
+  margin-bottom: 5px;
+}
+
+/* Sprite grande do inimigo */
+.battle-enemy-sprite {
+  width: var(--battle-enemy-size);
+  height: var(--battle-enemy-size);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  filter: drop-shadow(0 12px 32px rgba(220,38,38,0.55));
+  animation: enemy-idle 3s ease-in-out infinite;
+}
+
+@keyframes enemy-idle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+/* Terreno/plataforma abaixo dos sprites */
+.battle-terrain {
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center 30%,
+    rgba(110,60,20,0.85) 0%,
+    rgba(70,35,10,0.6) 50%,
+    transparent 80%);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.enemy-terrain {
+  width: calc(var(--battle-enemy-size) * 0.94);
+  height: clamp(28px, 5vh, 42px);
+  margin-top: calc(var(--battle-enemy-size) * -0.1);
+  margin-left: 12px;
+}
+
+.party-terrain {
+  display: none;
+}
+
+/* ── LADO DIREITO: Equipe ── */
+.battle-party-side {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--battle-party-side-width);
+  max-width: 40%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* HUD da equipe: ancorado à esquerda da área do sprite, sem sobrepor */
+.battle-party-hpbox {
+  position: absolute;
+  right: calc(var(--battle-party-side-width) + 10px);
+  bottom: var(--battle-party-hud-bottom);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: var(--battle-party-hud-width);
+  max-width: calc(60% - 20px);
+  z-index: 3;
+}
+
+.battle-fighter-card {
+  background: rgba(5, 2, 18, 0.86);
+  border: 1.5px solid rgba(192,132,252,0.2);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+#battle-player-card {
+  opacity: 0.92;
+  margin-top: 2px;
+}
+
+.battle-fighter-card.active-fighter {
+  border-color: var(--c-accent);
+  background: rgba(192,132,252,0.12);
+  box-shadow: 0 0 12px rgba(192,132,252,0.25);
+}
+
+.battle-fighter-name {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text);
+  margin-bottom: 4px;
+}
+
+/* Sprites da equipe */
+.battle-party-sprites {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.battle-party-sprite {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  background-size: var(--battle-party-sprite-scale) auto;
+  background-repeat: no-repeat;
+  background-position: var(--battle-party-sprite-focus-x) bottom;
+  filter: drop-shadow(0 10px 22px rgba(192,132,252,0.24));
+  animation: party-idle 3.5s ease-in-out infinite;
+}
+
+.battle-player-icon {
+  display: none;
+}
+
+@keyframes party-idle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ── Barras de HP (compartilhadas) ── */
+.battle-hp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.battle-hp-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--c-gold);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.battle-hp-bar-wrap {
+  flex: 1;
+  height: 7px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.battle-hp-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #c084fc, #67e8f9);
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.battle-hp-bar.enemy-bar {
+  background: linear-gradient(90deg, #ef4444, #f97316);
+}
+
+/* HP baixo: pisca vermelho */
+.battle-hp-bar.low-hp {
+  background: linear-gradient(90deg, #ef4444, #fca5a5);
+  animation: hp-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes hp-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.55; }
+}
+
+.battle-hp-text {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--c-muted);
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: right;
+}
+
+.battle-status-tag {
+  font-size: 10px;
+  color: var(--c-err);
+  min-height: 13px;
+  margin-top: 2px;
+}
+
+/* ────────── MENU DE COMANDO (estilo FF) ────────── */
+.battle-command-box {
+  flex: 0 0 var(--battle-command-height);
+  display: flex;
+  flex-direction: column;
+  background: rgba(4, 1, 14, 0.97);
+  border-top: 2px solid rgba(192,132,252,0.35);
+  overflow: hidden;
+}
+
+.battle-command-header {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-accent);
+  letter-spacing: 0.07em;
+  padding: 7px 14px 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  text-transform: uppercase;
+}
+
+.battle-command-body {
+  display: flex;
+  flex: 1;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Moves: grade 2×2 à esquerda */
+.battle-moves {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 8px 10px;
+  align-content: start;
+  overflow-y: auto;
+}
+
+.battle-move-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s, background 0.12s, transform 0.08s;
+  position: relative;
+  overflow: hidden;
+}
+
+.battle-move-btn::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+
+.battle-move-btn:hover:not(:disabled) {
+  border-color: var(--c-accent);
+  background: rgba(192,132,252,0.1);
+  transform: scale(1.02);
+}
+
+.battle-move-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.battle-move-btn .move-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+.battle-move-btn .move-name {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text);
+  line-height: 1.2;
+}
+.battle-move-btn .move-desc {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--c-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.move-type-atk     ::before, .move-type-atk     { --move-color: #ef4444; }
+.move-type-heal    ::before, .move-type-heal    { --move-color: #86efac; }
+.move-type-buff    ::before, .move-type-buff    { --move-color: #fcd34d; }
+.move-type-special ::before, .move-type-special { --move-color: #c084fc; }
+.move-type-flee    ::before, .move-type-flee    { --move-color: #9b89b8; }
+
+.move-type-atk::before     { background: #ef4444; }
+.move-type-heal::before    { background: #86efac; }
+.move-type-buff::before    { background: #fcd34d; }
+.move-type-special::before { background: #c084fc; }
+.move-type-flee::before    { background: #9b89b8; }
+
+.battle-waiting {
+  grid-column: 1 / -1;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--c-muted);
+  text-align: center;
+  padding: 20px;
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* Log à direita do menu */
+.battle-log {
+  width: var(--battle-log-width);
+  flex-shrink: 0;
+  border-left: 1px solid rgba(255,255,255,0.07);
+  padding: 8px 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.battle-log-line {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--c-muted);
+  line-height: 1.55;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.battle-log-line:last-child {
+  color: var(--c-text);
+  border-bottom: none;
+}
+
+/* ────────── RESULTADO DA BATALHA ────────── */
+#screen-battle-result {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(192,132,252,0.2) 0%, transparent 55%),
+    linear-gradient(180deg, #0d0520 0%, #06021a 100%);
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.battle-result-title {
+  font-family: var(--font-ui);
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--c-accent);
+  letter-spacing: 0.05em;
+}
+
+.battle-result-msg {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--c-text);
+  text-align: center;
+  max-width: 380px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.battle-result-rewards {
+  display: flex;
+  gap: 28px;
+}
+
+.battle-result-stars    { font-family: var(--font-ui); font-size: 22px; font-weight: 700; color: var(--c-gold); }
+.battle-result-affection { font-family: var(--font-ui); font-size: 22px; font-weight: 700; color: var(--c-accent3); }
+
+/* ────────── DEBUG BADGE ────────── */
+.arena-debug-badge {
+  position: absolute;
+  top: 8px; right: 8px;
+  background: rgba(220,38,38,0.18);
+  border: 1px solid rgba(220,38,38,0.35);
+  border-radius: 99px;
+  padding: 3px 10px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: #fca5a5;
+  letter-spacing: 0.1em;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ────────── AJUSTES POR PERSONAGEM (sprites party) ────────── */
+
+/* Frost & Lynn: imagens 2754×1536 (paisagem muito larga) */
+.battle-party-sprite[data-character="frosty"],
+.battle-party-sprite[data-character="lynn"] {
+  background-size: 220% auto;
+  background-position: 42% bottom;
+}
+
+/* Uzume: imagem 827×1535 (retrato) — tamanho base para desktop */
+.battle-party-sprite[data-character="uzume"] {
+  background-size: auto 90%;
+  background-position: center top;
+  animation: uzume-idle 3.5s ease-in-out infinite;
+}
+
+@keyframes uzume-idle {
+  0%, 100% { transform: translateY(30%); }
+  50%       { transform: translateY(calc(30% - 5px)); }
+}
+
+@media (max-width: 1100px) {
+  #screen-battle {
+    --battle-enemy-size: clamp(190px, 24vw, 280px);
+    --battle-party-side-width: clamp(240px, 36vw, 360px);
+    --battle-party-sprite-focus-x: 70%;
+    --battle-log-width: clamp(160px, 24vw, 210px);
+  }
+
+  .battle-party-side {
+    max-width: 42%;
+  }
+}
+
+@media (max-width: 820px) {
+  #screen-battle {
+    --battle-field-height: 54%;
+    --battle-command-height: 46%;
+    --battle-enemy-size: clamp(150px, 28vw, 220px);
+    --battle-enemy-hp-width: min(68vw, 220px);
+    --battle-party-side-width: min(48vw, 300px);
+    --battle-party-hud-width: min(46vw, 240px);
+    --battle-party-sprite-focus-x: 68%;
+    --battle-party-hud-bottom: clamp(8px, 2vh, 16px);
+    --battle-log-width: 100%;
+  }
+
+  .battle-enemy-side {
+    left: 2%;
+    top: 7%;
+  }
+
+  .battle-party-side {
+    right: 1%;
+    max-width: 48%;
+  }
+
+  .battle-command-body {
+    flex-direction: column;
+  }
+
+  .battle-moves {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .battle-log {
+    width: 100%;
+    max-height: 96px;
+    border-left: none;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* HP box: alinha à esquerda da página em telas médias */
+  .battle-party-hpbox {
+    right: auto;
+    left: 10px;
+  }
+
+  /* Frost/Lynn: campo menor, Y fixo em bottom para não cortar os pés */
+  .battle-party-sprite[data-character="frosty"],
+  .battle-party-sprite[data-character="lynn"] {
+    background-size: 200% auto;
+    background-position: 42% bottom;
+  }
+
+  /* Uzume: tamanho reduzido em telas médias */
+  .battle-party-sprite[data-character="uzume"] {
+    background-size: auto 55%;
+    background-position: center bottom;
+  }
+}
+
+@media (max-width: 600px) {
+  #screen-battle {
+    --battle-field-height: 50%;
+    --battle-command-height: 50%;
+    --battle-enemy-size: clamp(130px, 30vw, 170px);
+    --battle-enemy-hp-width: min(72vw, 190px);
+    --battle-party-side-width: min(54vw, 230px);
+    --battle-party-hud-width: min(44vw, 160px);
+    --battle-party-sprite-scale: 240%;
+    --battle-party-sprite-focus-x: 66%;
+    --battle-party-hud-bottom: 8px;
+  }
+
+  .battle-field-grid {
+    background-size: 28px 18px;
+  }
+
+  .battle-enemy-side {
+    top: 9%;
+  }
+
+  .battle-party-side {
+    bottom: 2%;
+  }
+
+  /*
+   * Em mobile retrato (≤600px) não há espaço para o hpbox ficar à esquerda
+   * do sprite sem colidir com o inimigo. Reposiciona no canto inferior-direito,
+   * levemente transparente para não tampar o personagem por completo.
+   */
+  .battle-party-hpbox {
+    right: auto;
+    left: 8px;
+    bottom: 8px;
+    width: var(--battle-party-hud-width);
+    max-width: 44vw;
+  }
+
+  .battle-fighter-card {
+    padding: 6px 9px;
+    background: rgba(5, 2, 18, 0.72);
+  }
+
+  .battle-fighter-name,
+  .battle-command-header,
+  .battle-move-btn .move-name {
+    font-size: 11px;
+  }
+
+  .battle-hp-text,
+  .battle-move-btn .move-desc,
+  .battle-log-line {
+    font-size: 9px;
+  }
+
+  .battle-moves {
+    grid-template-columns: 1fr;
+    padding: 6px;
+  }
+
+  /* Frost/Lynn: campo 50%, Y em bottom para pés visíveis */
+  .battle-party-sprite[data-character="frosty"],
+  .battle-party-sprite[data-character="lynn"] {
+    background-size: 170% auto;
+    background-position: 42% bottom;
+  }
+
+  /* Uzume mobile: metade do tamanho, alinhada embaixo */
+  .battle-party-sprite[data-character="uzume"] {
+    background-size: auto 55%;
+    background-position: center bottom;
+    animation: party-idle 3.5s ease-in-out infinite;
+  }
+}
+

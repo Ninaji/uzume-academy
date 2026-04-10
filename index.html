@@ -297,6 +297,105 @@
   </div>
 </div>
 
+<!-- ════════════════ PARTNER SELECT SCREEN ════════════════ -->
+<div id="screen-partner-select" class="screen">
+  <div class="arena-debug-badge">🔧 ARENA DEBUG</div>
+  <div class="partner-select-title">⚔️ Escolha sua Parceira</div>
+  <div class="partner-select-sub">O Leitor sempre lidera — escolha quem combate ao seu lado.</div>
+  <div class="partner-cards" id="partner-cards"></div>
+  <button class="btn-magic secondary" style="margin-top:8px" onclick="cancelArena()">← Voltar</button>
+</div>
+
+<!-- ════════════════ BATTLE SCREEN ════════════════ -->
+<div id="screen-battle" class="screen">
+  <div class="arena-debug-badge">🔧 ARENA DEBUG</div>
+
+  <!-- ── CAMPO DE BATALHA ── -->
+  <div class="battle-field">
+
+    <!-- grade de perspectiva (decorativa) -->
+    <div class="battle-field-grid"></div>
+
+    <!-- ESQUERDA: Inimigo -->
+    <div class="battle-enemy-side">
+      <div class="battle-enemy-hpbox">
+        <div class="battle-enemy-name" id="battle-enemy-name">👻 Sombra Errante</div>
+        <div class="battle-hp-row">
+          <span class="battle-hp-label">HP</span>
+          <div class="battle-hp-bar-wrap">
+            <div class="battle-hp-bar enemy-bar" id="battle-enemy-hp-bar" style="width:100%"></div>
+          </div>
+          <div class="battle-hp-text" id="battle-enemy-hp-text">60/60</div>
+        </div>
+        <div class="battle-status-tag" id="battle-enemy-status"></div>
+      </div>
+      <div class="battle-enemy-sprite" id="battle-enemy-sprite"></div>
+      <div class="battle-terrain enemy-terrain"></div>
+    </div>
+
+    <!-- HP da equipe: posicionado à esquerda do sprite para não sobrepor -->
+    <div class="battle-party-hpbox">
+      <div class="battle-fighter-card" id="battle-partner-card">
+        <div class="battle-fighter-name" id="battle-partner-name">✦ Parceira</div>
+        <div class="battle-hp-row">
+          <span class="battle-hp-label">HP</span>
+          <div class="battle-hp-bar-wrap">
+            <div class="battle-hp-bar" id="battle-partner-hp-bar" style="width:100%"></div>
+          </div>
+          <div class="battle-hp-text" id="battle-partner-hp-text">90/90</div>
+        </div>
+        <div class="battle-status-tag" id="battle-partner-status"></div>
+      </div>
+      <div class="battle-fighter-card" id="battle-player-card">
+        <div class="battle-fighter-name" id="battle-player-name">📚 O Leitor</div>
+        <div class="battle-hp-row">
+          <span class="battle-hp-label">HP</span>
+          <div class="battle-hp-bar-wrap">
+            <div class="battle-hp-bar" id="battle-player-hp-bar" style="width:100%"></div>
+          </div>
+          <div class="battle-hp-text" id="battle-player-hp-text">80/80</div>
+        </div>
+        <div class="battle-status-tag" id="battle-player-status"></div>
+      </div>
+    </div>
+
+    <!-- DIREITA: Equipe do jogador (apenas sprite) -->
+    <div class="battle-party-side">
+      <!-- Sprites -->
+      <div class="battle-party-sprites">
+        <div class="battle-party-sprite" id="battle-partner-sprite"></div>
+        <div class="battle-party-sprite battle-player-icon">📚</div>
+      </div>
+      <div class="battle-terrain party-terrain"></div>
+    </div>
+
+  </div><!-- /battle-field -->
+
+  <!-- ── MENU DE COMANDO (estilo Final Fantasy) ── -->
+  <div class="battle-command-box">
+    <div class="battle-command-header" id="battle-command-header">⚔️ O Leitor — Escolha um comando</div>
+    <div class="battle-command-body">
+      <div class="battle-moves" id="battle-moves">
+        <div class="battle-waiting">Carregando...</div>
+      </div>
+      <div class="battle-log" id="battle-log"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════ BATTLE RESULT SCREEN ════════════════ -->
+<div id="screen-battle-result" class="screen">
+  <div class="arena-debug-badge">🔧 ARENA DEBUG</div>
+  <div class="battle-result-title" id="battle-result-title">🏆 Vitória!</div>
+  <div class="battle-result-msg" id="battle-result-msg"></div>
+  <div class="battle-result-rewards">
+    <div class="battle-result-stars" id="battle-result-stars"></div>
+    <div class="battle-result-affection" id="battle-result-affection"></div>
+  </div>
+  <button class="btn-magic" style="margin-top:16px" onclick="closeBattleResult()">Continuar ›</button>
+</div>
+
 <script type="module" src="src/main.js"></script>
 </body>
 </html>

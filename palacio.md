@@ -38,7 +38,9 @@ uzume-academy/
 │   │   ├── frosty.png      → Sprite recortado via rembg
 │   │   ├── Vaela.png       → Imagem original da Vaela (arte completa)
 │   │   └── npc_generico.png → Sprite chapado rosa (placeholder genérico)
-│   └── inimigos/           → (Reservado para futuros sprites de combate)
+│   ├── dialogues/          → 🌉 Pool de diálogos gerados pelo Hermes
+│   │   └── hermes_pool.json → Arquivo que o Hermes escreve — lido automaticamente
+│   └── inimigos/           → Sprites de combate (PNG com fundo removido)
 │
 ├── css/                    → Estilos separados por responsabilidade
 │   ├── tokens.css          → Design tokens (cores, fontes, variáveis CSS)
@@ -59,7 +61,7 @@ uzume-academy/
 │   ├── time.js             → Ciclo de tempo (períodos, ações)
 │   ├── map.js              → Mapa/navegação, botões, falar com NPCs, atividades
 │   ├── characters.js       → Queries de NPCs (quem está onde, quem pode falar)
-│   ├── dialogue.js         → Engine de diálogo (typewriter, linhas, avanço)
+│   ├── dialogue.js         → Engine de diálogo (typewriter, linhas, avanço) ← ver como_criar_dialogos.md
 │   ├── choices.js          → Sistema de escolhas de diálogo
 │   ├── hud.js              → Interface de status (estrelas, corações, tempo)
 │   ├── particles.js        → Partículas decorativas
@@ -67,12 +69,17 @@ uzume-academy/
 │   ├── events.js           → Motor de eventos condicionais
 │   ├── dormitory.js        → Espelho, armário, ritual arcano
 │   ├── ritual.js           → Terminal lovecraftiano + debug console
+│   ├── battle.js           → ⚔️ Motor de combate (turnos, IA, resultado) ← NÃO MEXA SEM LER O AVISO
+│   ├── AVISO_COMBATE.md    → ⚠️ Aviso e mapa dos arquivos de combate
+│   ├── hermes_loader.js    → 🌉 Ponte Hermes: carrega hermes_pool.json e integra ao jogo
 │   │
 │   ├── data/               → Dados puros (sem lógica de renderização)
 │   │   ├── schedules.js    → NPCS{} — sprites, schedules, disponibilidade
-│   │   ├── dialogues.js    → DIALOGUES{} — diálogos contextuais da Uzume
+│   │   ├── dialogues.js    → DIALOGUES{} — diálogos contextuais da Uzume ← ver como_criar_dialogos.md
 │   │   ├── locations.js    → LOCATIONS{} — locais navegáveis do mundo
-│   │   └── events.js       → EVENTS[] — eventos condicionais com recompensas
+│   │   ├── events.js       → EVENTS[] — eventos condicionais com recompensas
+│   │   ├── fighters.js     → ⚔️ MOVES{}, PROTAGONISTS{}, ENEMIES[] — dados de combate
+│   │   └── hermes_loader.js → 🌉 loadHermesDialogues(), startHermesDialogue(id)
 │   │
 │   └── ui/
 │       └── toasts.js       → Feedback visual de skill-up
@@ -106,6 +113,7 @@ Arquivos que contêm **apenas definições**, sem lógica.
 | `dialogues.js` | Diálogos contextuais da Uzume organizados por local → período → nível de afinidade | `DIALOGUES{}`, `GENERIC_DIALOGUES[]` |
 | `locations.js` | Locais do mapa (nome, ícone, descrição, posição, atividade) | `LOCATIONS{}` |
 | `events.js` | Eventos condicionais gatilhados por contexto (local, período, stats) | `EVENTS[]` |
+| `fighters.js` | ⚔️ Movimentos, protagonistas jogáveis e inimigos do sistema de combate | `MOVES{}`, `PROTAGONISTS{}`, `ENEMIES[]` |
 
 ### 2. Estado (`src/state.js`)
 
@@ -133,6 +141,7 @@ Salva/carrega do `localStorage` com chave `uzume_save`.
 | `events.js` | Verifica condições, dispara eventos, aplica recompensas |
 | `dialogue.js` | Engine de typewriter, avanço de linhas, skip |
 | `choices.js` | Mostra/esconde opções de escolha no diálogo |
+| `battle.js` | ⚔️ Motor de combate turno a turno — seleção de parceira, fases, IA inimiga, resultado |
 
 ### 4. UI & Renderização
 
@@ -241,6 +250,121 @@ MAPA (loop principal)
 
 ### Novo evento
 → Copie um bloco em `src/data/events.js` e ajuste condições/linhas/recompensas
+
+### Novo diálogo (manual)
+→ Leia `project/docs/como_criar_dialogos.md`
+
+### Novo diálogo via Hermes
+→ Escrever em `assets/dialogues/hermes_pool.json`
+→ Leia `project/docs/ponte_hermes_dialogos.md` para o formato exato
+
+### Novo combate / inimigo / movimento
+→ Leia `project/docs/como_adicionar_novos_combates.md`
+→ Leia o aviso em `src/AVISO_COMBATE.md` antes de mexer em qualquer arquivo de combate
+
+---
+
+## Ponte Hermes → Diálogos
+
+> Documentação completa: `project/docs/ponte_hermes_dialogos.md`
+
+O Hermes escreve diálogos em **um único arquivo**:
+
+```
+assets/dialogues/hermes_pool.json
+```
+
+O jogo carrega automaticamente ao iniciar via `loadHermesDialogues()` em `main.js`.
+Nenhum arquivo `.js` precisa ser alterado.
+
+### Trigger types
+
+| `trigger` | Comportamento |
+|-----------|---------------|
+| `"location"` | Entra no `DIALOGUES[location][period]` — aparece quando a jogadora conversa no local/período certos |
+| `"id"` | Não aparece sozinho — disparado explicitamente por `startHermesDialogue("id", callback)` |
+
+### Disparar por ID (eventos e scripts)
+
+```js
+import { startHermesDialogue } from './data/hermes_loader.js';
+
+startHermesDialogue('hermes_ev_segredo_uzume', () => showMap());
+```
+
+### Formato mínimo de um diálogo
+
+```json
+{
+  "id": "hermes_garden_001",
+  "trigger": "location",
+  "location": "garden",
+  "period": 1,
+  "minAffection": 0,
+  "sprite": "assets/characters/uzume.png",
+  "lines": [
+    { "char": "Uzume", "text": "Fala da Uzume aqui." },
+    { "narrator": true, "italic": true, "text": "Descrição de cena aqui." }
+  ],
+  "choices": [
+    { "text": "\"Resposta A\"", "affection": 1 },
+    { "text": "\"Resposta B\"", "affection": 0 }
+  ]
+}
+```
+
+---
+
+## Sistema de Combate
+
+> ⚠️ Leia `src/AVISO_COMBATE.md` antes de qualquer alteração.
+
+### Arquivos
+
+| Arquivo | Função |
+|---------|--------|
+| `src/battle.js` | Motor de combate — turnos, IA, fases, resultado |
+| `src/data/fighters.js` | Dados: `MOVES{}`, `PROTAGONISTS{}`, `ENEMIES[]` |
+| `css/battle.css` | Layout e ajustes visuais dos sprites por personagem |
+
+### Telas HTML (`index.html`)
+
+| ID | Tela |
+|----|------|
+| `#screen-partner-select` | Seleção de parceira antes do combate |
+| `#screen-battle` | Tela de combate principal |
+| `#screen-battle-result` | Resultado (vitória / derrota / fuga) |
+
+### Como iniciar um combate
+
+```js
+import { openArena } from './battle.js';
+
+openArena(enemyIndex, (result) => {
+  // result: 'win' | 'lose' | 'flee'
+});
+```
+
+| `enemyIndex` | Efeito |
+|---|---|
+| `0` | Sombra Errante (fácil) |
+| `1` | Guardião de Pedra (médio) |
+| `2` | Bruxo Rival (difícil) |
+| `-1` | Arena livre (cicla por vitórias) |
+
+### Fluxo interno
+
+```
+openArena()
+  → renderPartnerSelect()       (screen-partner-select)
+  → startBattle(key, index)     (screen-battle)
+  → loop: playerUsesMove()
+          → afterPlayerTurn()
+          → enemyTurn()
+          → endOfRound()
+  → showBattleResult()          (screen-battle-result)
+  → closeBattleResult()         (chama onFinish callback)
+```
 
 ---
 

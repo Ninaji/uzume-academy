@@ -39,6 +39,9 @@ export const G = {
   dialoguesSeenToday: new Set(),
   completedEvents: new Set(),
   totalDialogues: 0,
+
+  // --- Arena ---
+  battleWins: 0,
 };
 
 /**
@@ -64,6 +67,7 @@ export function saveGame() {
     minigameStars: G.minigameStars,
     totalDialogues: G.totalDialogues,
     completedEvents: [...G.completedEvents],
+    battleWins: G.battleWins,
   };
   localStorage.setItem('uzume_save', JSON.stringify(data));
 }
@@ -80,6 +84,7 @@ export function loadSave() {
     if (data.skills) G.skills = { ...G.skills, ...data.skills };
     G.dialoguesSeenToday = new Set();
     G.completedEvents = new Set(data.completedEvents || []);
+    G.battleWins = data.battleWins || 0;
     return true;
   } catch {
     return false;
@@ -110,6 +115,7 @@ export function resetState() {
   G.dialoguesSeenToday = new Set();
   G.completedEvents = new Set();
   G.totalDialogues = 0;
+  G.battleWins = 0;
 }
 
 /**

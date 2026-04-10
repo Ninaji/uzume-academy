@@ -1,0 +1,21 @@
+[
+  {
+    "id": "hermes_exemplo_001",
+    "character": "uzume",
+    "sprite": "assets/characters/uzume.png",
+    "location": "library",
+    "period": 1,
+    "minAffection": 0,
+    "trigger": "location",
+    "fallback": { "location": "hallway", "period": 1 },
+    "lines": [
+      { "char": "Uzume", "text": "Você sabia que este livro foi escrito por uma feiticeira que vivia em sonhos?" },
+      { "narrator": true, "italic": true, "text": "Ela vira o livro para que você veja a capa desgastada." },
+      { "char": "Uzume", "text": "Dizem que quem o termina passa a enxergar memórias alheias." }
+    ],
+    "choices": [
+      { "text": "\"Isso é lindo. Ou assustador.\"", "affection": 1 },
+      { "text": "\"Você acredita nisso?\"",          "affection": 1 }
+    ]
+  }
+]

@@ -75,6 +75,21 @@
     linear-gradient(180deg, #120820 0%, #0d0618 60%, #080412 100%);
 }
 
+.bg-arena {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(220,38,38,0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 20%, rgba(168,85,247,0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, rgba(251,191,36,0.08) 0%, transparent 35%),
+    linear-gradient(180deg, #150505 0%, #200808 40%, #120010 100%);
+}
+.bg-arena::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 60px, rgba(220,38,38,0.05) 60px, rgba(220,38,38,0.05) 62px),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0, transparent 120px, rgba(168,85,247,0.04) 120px, rgba(168,85,247,0.04) 122px);
+}
+
 @keyframes twinkle {
   0%   { opacity: 0.6; }
   100% { opacity: 1; }

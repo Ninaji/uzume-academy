@@ -58,7 +58,7 @@ export const NPCS = {
     id: 'vaela',
     name: 'Vaela',
     icon: '🌸',
-    sprite: 'assets/characters/npc_generico.png',
+    sprite: 'assets/characters/Vaela.png',
     schedule: {
       0: 'hallway',      // Manhã — passeando pelo corredor
       1: 'garden',       // Dia — observando as flores

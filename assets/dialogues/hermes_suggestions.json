@@ -1,0 +1,43 @@
+{
+  "_instrucoes": "Este arquivo é escrito pelo Hermes quando um diálogo referencia um local, personagem ou inimigo que ainda não existe no jogo. Não é lido pela engine — serve como registro de sugestões para a equipe de desenvolvimento. Adicione entradas sem remover as anteriores.",
+
+  "locais": [
+    {
+      "_exemplo": true,
+      "id": "marketplace",
+      "nome": "Mercado da Cidade Baixa",
+      "descricao": "Área comercial fora da academia, cheia de barracas e magia do dia a dia.",
+      "atmosfera": "Barulhento, colorido, cheiro de especiarias e fumaça mágica.",
+      "periodos_sugeridos": [1, 2],
+      "dialogos_pendentes": ["hermes_market_001", "hermes_market_002"],
+      "prioridade": "media"
+    }
+  ],
+
+  "personagens": [
+    {
+      "_exemplo": true,
+      "id": "mira",
+      "nome": "Mira Ashveil",
+      "papel": "Professora de Alquimia",
+      "descricao": "Professora exigente mas justa, especialista em transmutação. Rival antiga de Uzume.",
+      "sprite_sugerido": "assets/characters/mira.png",
+      "locais_sugeridos": ["laboratory", "library"],
+      "dialogos_pendentes": ["hermes_ev_mira_encontro"],
+      "prioridade": "alta"
+    }
+  ],
+
+  "inimigos": [
+    {
+      "_exemplo": true,
+      "id": "golem_cristal",
+      "nome": "Golem de Cristal",
+      "descricao": "Construto mágico que guarda ruínas além dos portões da academia.",
+      "stats_sugeridos": { "hp": 80, "atk": 15, "def": 12 },
+      "sprite_sugerido": "assets/enemies/golem_cristal.png",
+      "dialogos_pendentes": ["hermes_ev_ruinas_001"],
+      "prioridade": "baixa"
+    }
+  ]
+}

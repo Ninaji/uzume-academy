@@ -12,6 +12,7 @@ import { updateHUD } from './hud.js';
 import { showScreen, $ } from './screens.js';
 import { spawnParticles } from './particles.js';
 import { launchMinigame } from './minigames.js';
+import { openArena } from './battle.js';
 import { findEligibleEvent, completeEvent, applyRewards } from './events.js';
 import { showSkillUpFeedback } from './ui/toasts.js';
 import { openMirror, openWardrobe } from './dormitory.js';
@@ -171,6 +172,14 @@ function renderActionButtons() {
     if (presentIds.has(npcId)) continue;
     const npcLoc = LOCATIONS[npc.currentLocation];
     if (npcLoc) appendInfo(wrap, `${npc.icon} ${npc.name} está em: ${npcLoc.icon} ${npcLoc.name}`);
+  }
+
+  // Arena: debug de batalha (sem custo de ação)
+  if (locId === 'arena') {
+    appendBtn(wrap, '⚔️ Iniciar Batalha (DEBUG)', 'btn-activity', () => {
+      openArena(-1, () => showMap());
+    });
+    appendInfo(wrap, '🔧 Arena de testes — sem custo de ação');
   }
 
   // Avançar Tempo

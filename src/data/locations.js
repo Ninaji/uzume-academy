@@ -69,6 +69,15 @@ export const LOCATIONS = {
       minigameId: 2,  // Leitura Estelar
     },
   },
+  arena: {
+    name: 'Arena',
+    icon: '⚔️',
+    description: 'Um espaço circular selado por runas antigas. Aqui, estudantes treinam combate em duelos controlados. O chão ainda guarda marcas de batalhas passadas.',
+    bgClass: 'bg-arena',
+    mapPos: { x: 50, y: 85 },
+    arena: true,   // marca especial para o map.js
+    activity: null,
+  },
 };
 
 /**

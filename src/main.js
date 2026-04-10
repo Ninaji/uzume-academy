@@ -11,9 +11,14 @@ import { continueAfterMinigame, cleanupMinigames } from './minigames.js';
 import { skipTypewriter } from './dialogue.js';
 import './dormitory.js';                         // Registra window.* do dormitório
 import { setRitualReturnFn } from './ritual.js'; // Registra window.* do ritual
+import { closeBattleResult } from './battle.js';         // Arena: resultado
+import { loadHermesDialogues } from './data/hermes_loader.js'; // Ponte Hermes
 
 // Liga o ritual ao mapa (evita dependência circular)
 setRitualReturnFn(() => showMap());
+
+// Carrega diálogos do Hermes em background (falha silenciosa se ausente)
+loadHermesDialogues();
 
 // ────────── GAME ACTIONS ──────────
 
@@ -64,6 +69,21 @@ window.skipTypewriter = function(e) {
  */
 window.continueAfterMinigame = function() {
   continueAfterMinigame();
+  showMap();
+};
+
+/**
+ * Fecha resultado da batalha e volta ao mapa.
+ */
+window.closeBattleResult = function() {
+  closeBattleResult();
+  showMap();
+};
+
+/**
+ * Cancela seleção de parceiro e volta ao mapa.
+ */
+window.cancelArena = function() {
   showMap();
 };
 
