@@ -14,5 +14,5 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         print(f"[uzume-academy] {self.address_string()} {fmt % args}")
 
 with socketserver.TCPServer(("0.0.0.0", PORT), Handler) as httpd:
-    print(f"✨ Uzume Academy rodando em http://0.0.0.0:{PORT}")
+    print(f"Uzume Academy rodando em http://0.0.0.0:{PORT}")
     httpd.serve_forever()

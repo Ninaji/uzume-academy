@@ -1,0 +1,123 @@
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   BACKGROUNDS
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.bg {
+  position: absolute; inset: 0;
+  transition: opacity 0.8s ease;
+  z-index: 0;
+}
+.bg-title {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168,85,247,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 20% 80%, rgba(103,232,249,0.12) 0%, transparent 40%),
+    linear-gradient(180deg, #0d0520 0%, #06021a 60%, #000 100%);
+}
+.bg-library {
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(251,191,36,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 70%, rgba(168,85,247,0.1) 0%, transparent 40%),
+    linear-gradient(160deg, #1a0d0a 0%, #2d1810 40%, #1a0d0a 100%);
+}
+.bg-library::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent 48px, rgba(80,40,20,0.25) 48px, rgba(80,40,20,0.25) 50px),
+    repeating-linear-gradient(0deg, transparent 0, transparent 80px, rgba(80,40,20,0.1) 80px, rgba(80,40,20,0.1) 82px);
+}
+.bg-garden {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(196,181,253,0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 10% 60%, rgba(134,239,172,0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, rgba(249,168,212,0.1) 0%, transparent 35%),
+    linear-gradient(180deg, #1a0a2e 0%, #0d1a2e 50%, #0a1a10 100%);
+}
+.bg-rooftop {
+  background:
+    radial-gradient(ellipse at 60% 20%, rgba(103,232,249,0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 10%, rgba(255,255,255,0.05) 0%, transparent 20%),
+    linear-gradient(180deg, #020412 0%, #060818 60%, #0a0520 100%);
+}
+.bg-rooftop::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 15% 20%, white 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 30% 8%, white 0%, transparent 100%),
+    radial-gradient(circle 1px at 50% 15%, white 0%, transparent 100%),
+    radial-gradient(circle 1px at 70% 5%, white 0%, transparent 100%),
+    radial-gradient(circle 2px at 80% 22%, rgba(200,200,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 1px at 90% 12%, white 0%, transparent 100%),
+    radial-gradient(circle 1px at 5% 35%, white 0%, transparent 100%),
+    radial-gradient(circle 1px at 25% 40%, white 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 45% 30%, rgba(200,230,255,0.7) 0%, transparent 100%),
+    radial-gradient(circle 1px at 60% 35%, white 0%, transparent 100%),
+    radial-gradient(circle 1px at 75% 42%, white 0%, transparent 100%),
+    radial-gradient(circle 2px at 88% 30%, rgba(255,220,200,0.8) 0%, transparent 100%);
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.bg-hallway {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(168,85,247,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 30% 70%, rgba(251,191,36,0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #0f0820 0%, #160d28 50%, #0a0618 100%);
+}
+.bg-hallway::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0, transparent 120px, rgba(168,85,247,0.06) 120px, rgba(168,85,247,0.06) 122px);
+}
+.bg-dormitory {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(249,168,212,0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 20% 60%, rgba(103,232,249,0.06) 0%, transparent 35%),
+    linear-gradient(180deg, #120820 0%, #0d0618 60%, #080412 100%);
+}
+
+@keyframes twinkle {
+  0%   { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   TIME OVERLAYS
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.time-overlay {
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: background 1.2s ease, opacity 1.2s ease;
+}
+.time-morning {
+  background: linear-gradient(180deg,
+    rgba(255,200,100,0.08) 0%,
+    rgba(255,180,80,0.04) 50%,
+    transparent 100%);
+}
+.time-day {
+  background: linear-gradient(180deg,
+    rgba(200,220,255,0.06) 0%,
+    rgba(180,200,255,0.03) 50%,
+    transparent 100%);
+}
+.time-afternoon {
+  background: linear-gradient(180deg,
+    rgba(255,140,50,0.12) 0%,
+    rgba(255,100,50,0.06) 50%,
+    rgba(80,20,40,0.08) 100%);
+}
+.time-night {
+  background: linear-gradient(180deg,
+    rgba(20,10,60,0.2) 0%,
+    rgba(10,5,40,0.15) 50%,
+    rgba(0,0,20,0.1) 100%);
+}
+.time-latenight {
+  background: linear-gradient(180deg,
+    rgba(0,0,0,0.35) 0%,
+    rgba(5,0,20,0.25) 50%,
+    rgba(0,0,0,0.2) 100%);
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•

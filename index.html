@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Academia Uzume ✨</title>
+  <title>Academia Uzume ✨ — Open World</title>
+  <meta name="description" content="Um dating sim open world sandbox de magia e encontros na Academia Uzume."/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
@@ -22,27 +23,122 @@
   </div>
 
   <div class="title-btn">
-    <button class="btn-magic" onclick="startGame()">✨ Nova História</button>
-    <button class="btn-magic secondary" onclick="loadGame()">◈ Continuar</button>
+    <button class="btn-magic" id="btn-new-game" onclick="startGame()">✨ Nova História</button>
+    <button class="btn-magic secondary" id="btn-continue" onclick="loadGame()">◈ Continuar</button>
   </div>
 </div>
 
-<!-- ════════════════ VN SCREEN ════════════════ -->
-<div id="screen-vn" class="screen">
-  <div class="bg" id="vn-bg"></div>
-  <div class="particles" id="vn-particles"></div>
-  <div class="vn-overlay" id="vn-overlay"></div>
+<!-- ════════════════ MAP SCREEN ════════════════ -->
+<div id="screen-map" class="screen">
+  <div class="bg" id="map-bg"></div>
+  <div class="time-overlay" id="time-overlay"></div>
+  <div class="particles" id="map-particles"></div>
 
-  <div class="stars-bar">⭐ <span id="stars-count">0</span> <span style="color:#9b89b8;font-size:10px;font-family:var(--font-ui)">ESTRELAS</span></div>
+  <!-- HUD TOP -->
+  <div class="hud-top">
+    <div class="hud-left">
+      <div class="hud-chip" id="hud-time">
+        <span class="hud-label" id="day-display">Dia 1</span>
+        <span class="hud-divider">·</span>
+        <span class="hud-value" id="period-display">☀️ Manhã</span>
+      </div>
+      <div class="hud-chip" id="hud-actions">
+        <span class="hud-label">Ações</span>
+        <div class="action-dots" id="action-dots-wrap"></div>
+        <span class="hud-value hud-actions-text" id="actions-display">2/2</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-chip">
+        <span>⭐</span>
+        <span id="stars-count">0</span>
+      </div>
+      <div class="hud-chip" id="hud-affection">
+        <span class="hud-label">Afinidade</span>
+        <div class="affection-hearts" id="map-hearts">
+          <span class="heart" data-i="1">♥</span>
+          <span class="heart" data-i="2">♥</span>
+          <span class="heart" data-i="3">♥</span>
+          <span class="heart" data-i="4">♥</span>
+          <span class="heart" data-i="5">♥</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <div class="affection-bar">
-    <span class="affection-label">Afinidade</span>
-    <div class="affection-hearts" id="hearts-wrap">
-      <span class="heart" data-i="1">♥</span>
-      <span class="heart" data-i="2">♥</span>
-      <span class="heart" data-i="3">♥</span>
-      <span class="heart" data-i="4">♥</span>
-      <span class="heart" data-i="5">♥</span>
+  <!-- MAP AREA -->
+  <div class="map-area">
+    <div class="map-container" id="map-nodes"></div>
+  </div>
+
+  <!-- LOCATION INFO BAR -->
+  <div class="location-bar">
+    <div class="location-info">
+      <h2 class="location-name" id="location-name">📚 Biblioteca</h2>
+      <p class="location-desc" id="location-desc">Descrição do local...</p>
+    </div>
+    <div class="action-buttons" id="action-buttons"></div>
+  </div>
+
+  <!-- TRANSITION -->
+  <div class="map-transition" id="map-transition"></div>
+
+  <!-- ═══ STATS MODAL (MIRROR) ═══ -->
+  <div class="stats-modal" id="stats-modal">
+    <div class="stats-modal-inner">
+      <button class="stats-close" onclick="closeMirror()">✕</button>
+      <div class="stats-title">🪞 Espelho Mágico</div>
+      <div class="stats-subtitle">Seu reflexo revela quem você é...</div>
+
+      <div class="stats-grid">
+        <div class="stats-section">
+          <div class="stats-section-title">Jornada</div>
+          <div class="stat-row"><span class="stat-label">Dias na academia</span><span class="stat-val" id="stat-day">1</span></div>
+          <div class="stat-row"><span class="stat-label">Afinidade com Uzume</span><span class="stat-val stat-heart" id="stat-affection">0</span></div>
+          <div class="stat-row"><span class="stat-label">Estrelas coletadas</span><span class="stat-val stat-star" id="stat-stars">0</span></div>
+          <div class="stat-row"><span class="stat-label">Conversas totais</span><span class="stat-val" id="stat-dialogues">0</span></div>
+        </div>
+
+        <div class="stats-section">
+          <div class="stats-section-title">Habilidades</div>
+          <div class="stat-row"><span class="stat-label">🧘 Foco</span><span class="stat-val stat-skill" id="stat-foco">0</span></div>
+          <div class="stat-row"><span class="stat-label">✨ Magia</span><span class="stat-val stat-skill" id="stat-magia">0</span></div>
+          <div class="stat-row"><span class="stat-label">🌱 Herbalismo</span><span class="stat-val stat-skill" id="stat-herbalismo">0</span></div>
+          <div class="stat-row"><span class="stat-label">📖 Leitura</span><span class="stat-val stat-skill" id="stat-leitura">0</span></div>
+        </div>
+      </div>
+
+      <div class="stats-footer">
+        <div class="stats-tip">Dica: Meditar no Terraço aumenta o Foco, que dá mais ações por período!</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ DIALOGUE SCREEN ════════════════ -->
+<div id="screen-dialogue" class="screen">
+  <div class="bg" id="dlg-bg"></div>
+  <div class="time-overlay" id="dlg-time-overlay"></div>
+  <div class="particles" id="dlg-particles"></div>
+
+  <!-- HUD mini -->
+  <div class="hud-top hud-mini">
+    <div class="hud-left">
+      <div class="hud-chip small">
+        <span>⭐</span>
+        <span id="dlg-stars-count">0</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-chip small">
+        <div class="affection-hearts" id="dlg-hearts">
+          <span class="heart" data-i="1">♥</span>
+          <span class="heart" data-i="2">♥</span>
+          <span class="heart" data-i="3">♥</span>
+          <span class="heart" data-i="4">♥</span>
+          <span class="heart" data-i="5">♥</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -97,21 +193,111 @@
   <button class="btn-magic" id="result-btn" onclick="continueAfterMinigame()">Continuar ›</button>
 </div>
 
-<!-- ════════════════ ENDING SCREEN ════════════════ -->
-<div id="screen-ending" class="screen">
-  <div class="bg bg-rooftop"></div>
-  <div class="particles" id="ending-particles"></div>
-  <div class="ending-badge" id="ending-badge">✨</div>
-  <div class="ending-type" id="ending-type">FIM — CAPÍTULO 1</div>
-  <div class="ending-title" id="ending-title">Um Encontro Inesquecível</div>
-  <div class="ending-text" id="ending-text"></div>
-  <div class="ending-stats">
-    <div class="ending-stat"><div class="ending-stat-val" id="end-hearts">0</div><div class="ending-stat-lbl">Afinidade</div></div>
-    <div class="ending-stat"><div class="ending-stat-val" id="end-stars">0</div><div class="ending-stat-lbl">Estrelas</div></div>
+<!-- ════════════════ RITUAL SCREEN ════════════════ -->
+<div id="screen-ritual" class="screen">
+  <div class="bg bg-ritual"></div>
+
+  <div class="ritual-header">
+    <div class="ritual-title">⛧ Invocação Ancestral</div>
+    <button class="ritual-exit" onclick="closeRitual()">✕ Sair</button>
   </div>
-  <button class="btn-magic" onclick="goToTitle()">← Voltar ao Início</button>
+
+  <div class="ritual-body">
+    <canvas id="ritual-canvas"></canvas>
+
+    <div class="ritual-terminal">
+      <div class="ritual-log" id="ritual-log">
+        <div class="ritual-line ritual-system">Terminal Arcano v0.1 — "Aquilo que está morto pode sonhar eternamente"</div>
+        <div class="ritual-line ritual-system">Digite um comando e pressione ENTER...</div>
+      </div>
+      <div class="ritual-input-row">
+        <span class="ritual-prompt">⛧</span>
+        <input type="text" id="ritual-input" class="ritual-input-field"
+               placeholder="Fale com o vazio..."
+               onkeydown="executeRitual(event)" autocomplete="off"/>
+      </div>
+    </div>
+  </div>
 </div>
 
-<script src="game.js"></script>
+<!-- ═══ WARDROBE MODAL ═══ -->
+<div class="wardrobe-modal" id="wardrobe-modal">
+  <div class="wardrobe-inner">
+    <button class="stats-close" onclick="closeWardrobe()">✕</button>
+    <div class="wardrobe-title">👗 Armário</div>
+
+    <div class="wardrobe-options">
+      <button class="wardrobe-btn disabled" disabled>
+        <span class="wb-icon">🎀</span>
+        <span class="wb-label">Roupas</span>
+        <span class="wb-sub">Em breve...</span>
+      </button>
+
+      <button class="wardrobe-btn ritual-option" onclick="closeWardrobe(); openRitual()">
+        <span class="wb-icon">⛧</span>
+        <span class="wb-label">Invocar um Deus Antigo</span>
+        <span class="wb-sub">Ph'nglui mglw'nafh...</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CHEAT MODAL ═══ -->
+<div class="cheat-modal" id="cheat-modal">
+  <div class="cheat-inner">
+    <button class="stats-close" onclick="closeCheats()">✕</button>
+    <div class="cheat-title">🔧 Debug Console</div>
+
+    <div class="cheat-values" id="cheat-values"></div>
+
+    <div class="cheat-grid">
+      <div class="cheat-section-title">Recursos</div>
+      <div class="cheat-row">
+        <label>⭐ Stars</label>
+        <input type="number" value="0" min="0" onchange="cheatSet('stars', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>♥ Afinidade</label>
+        <input type="number" value="0" min="0" max="10" onchange="cheatSet('affection', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>📅 Dia</label>
+        <input type="number" value="1" min="1" onchange="cheatSet('day', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>🕐 Período (0-4)</label>
+        <input type="number" value="0" min="0" max="4" onchange="cheatSet('period', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>⚡ Ações</label>
+        <input type="number" value="2" min="0" onchange="cheatSet('actionsLeft', this.value)"/>
+      </div>
+
+      <div class="cheat-section-title">Skills</div>
+      <div class="cheat-row">
+        <label>🧘 Foco</label>
+        <input type="number" value="0" min="0" onchange="cheatSet('foco', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>✨ Magia</label>
+        <input type="number" value="0" min="0" onchange="cheatSet('magia', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>🌱 Herbalismo</label>
+        <input type="number" value="0" min="0" onchange="cheatSet('herbalismo', this.value)"/>
+      </div>
+      <div class="cheat-row">
+        <label>📖 Leitura</label>
+        <input type="number" value="0" min="0" onchange="cheatSet('leitura', this.value)"/>
+      </div>
+
+      <div class="cheat-section-title">Eventos</div>
+      <button class="btn-cheat" onclick="cheatResetEvents()">🔄 Resetar Eventos</button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
 </body>
 </html>
+

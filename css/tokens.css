@@ -1,0 +1,47 @@
+﻿/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   Uzume Academy â€” Open World Sandbox UI
+   Design system for dating sim with map exploration
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+/* â”€â”€â”€â”€â”€â”€â”€ TOKENS â”€â”€â”€â”€â”€â”€â”€ */
+:root {
+  --c-bg:        #09040f;
+  --c-surface:   rgba(255,255,255,0.06);
+  --c-surface-2: rgba(255,255,255,0.03);
+  --c-border:    rgba(255,255,255,0.12);
+  --c-border-2:  rgba(255,255,255,0.06);
+  --c-text:      #f0e8ff;
+  --c-muted:     #9b89b8;
+  --c-accent:    #c084fc;
+  --c-accent2:   #67e8f9;
+  --c-accent3:   #f9a8d4;
+  --c-gold:      #fcd34d;
+  --c-ok:        #86efac;
+  --c-err:       #fca5a5;
+  --c-dlg-bg:    rgba(8, 3, 18, 0.88);
+  --font-body:   'Georgia', 'Times New Roman', serif;
+  --font-ui:     'Segoe UI', system-ui, sans-serif;
+  --radius:      14px;
+  --radius-lg:   22px;
+  --radius-sm:   8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 100%; height: 100%;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   SCREENS
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+.screen {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.screen.active { display: flex; }

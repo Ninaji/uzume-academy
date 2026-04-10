@@ -1,0 +1,63 @@
+﻿/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+.event-banner {
+  position: fixed;
+  top: 60px; left: 50%;
+  transform: translateX(-50%) translateY(-30px);
+  z-index: 300;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(12,6,30,0.92);
+  border: 1px solid rgba(249,168,212,0.5);
+  border-radius: 999px;
+  padding: 12px 28px;
+  backdrop-filter: blur(12px);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  color: var(--c-accent3);
+  font-weight: 600;
+  box-shadow: 0 4px 30px rgba(249,168,212,0.25);
+  opacity: 0;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.event-banner.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.event-banner.hide {
+  opacity: 0;
+  transform: translateX(-50%) translateY(-15px);
+}
+.event-banner-icon {
+  font-size: 18px;
+  animation: uzume-sparkle 1s ease-in-out infinite;
+}
+
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+   RESPONSIVE
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+@media (max-width: 600px) {
+  .hud-top { padding: 10px 12px; }
+  .hud-chip { padding: 4px 10px; font-size: 11px; }
+  .location-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .action-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+  }
+  .action-info { text-align: center; }
+  .map-node-icon { width: 42px; height: 42px; font-size: 20px; }
+  .map-node-name { font-size: 9px; }
+  .map-area { padding: 70px 16px 260px; }
+  .stats-modal-inner, .wardrobe-inner, .cheat-inner { padding: 24px 20px; }
+  .ritual-body { padding: 70px 12px 12px; }
+  .ritual-terminal { max-width: 100%; }
+}
+
+
